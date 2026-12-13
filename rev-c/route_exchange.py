@@ -249,7 +249,7 @@ def add_outer_ground(board):
     existing = next(zone for zone in board.Zones() if zone.GetNetname() == "GND")
     # These connector and converter ground pads need short return paths.
     # Narrow gaps around the pins cannot accommodate multiple thermal spokes.
-    solid_pads = {"J101": {"2", "23"}, "U100": {"3", "9"}, "U105": {"3"}}
+    solid_pads = {"J101": {"2", "23"}, "U100": {"3", "9"}, "U105": {"3", "7", "9"}}
     for foot in board.GetFootprints():
         for pad in foot.Pads():
             if pad.GetNetname() == "GND" and pad.GetNumber() in solid_pads.get(foot.GetReference(), set()):
