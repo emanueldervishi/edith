@@ -1,0 +1,41 @@
+# EDITH Rev C hardware
+
+Open [the KiCad project](kicad/edith-hdmi.kicad_pro). The Rev C schematic and PCB share 133 footprints/components and 148 exported nets. The board uses a provisional 90 × 18 × 0.8 mm outline with four copper layers. The previous 80 × 16 mm board leaves very little room around the 15.4 mm S3 and the camera and charging additions. The larger outline is a fit study for a custom frame and must be checked against the physical parts.
+
+| Circuit | Installed in the schematic |
+|---|---|
+| Main controller | U1 RP2350A, 16 MB flash, crystal, USB and SWD pads, boot and reset buttons. |
+| Display | J102 micro-HDMI Type D, R110–R117 series resistors, ESD arrays, DDC translation, HPD divider and fused 5 V. A short HDMI cable joins J102 to the original driver. |
+| Wireless and camera CPU | U101 ESP32-S3-MINI-1U-N4R2, 4 MB flash, 2 MB PSRAM, RC enable, bootstrap and ROM UART pads. The footprint is KiCad's shared ESP32-S2-MINI-1U land pattern. External antenna and coax are separate. |
+| Camera | Seeed SKU 114993115 OV5640 and J101 JUSHUO AFC01-S24FCC-00, bottom-contact 24 pin, 0.5 mm pitch. U106/107 generate 2.8 V I/O and 1.3 V core. FB100 feeds analog 2.8 V, D100 feeds the AF domain, and U108 translates XCLK to the camera rail. |
+| Power | J100 regulated 5 V, U104 BQ24074 power-path charger, J103 protected 4.2 V single-cell pack with 10 kΩ thermistor, SW100 converter enable. U100 and U105 generate 3.3 V and HDMI 5 V. |
+| Peripherals | MIC100 ICS-43434 and U109 MAX98357A on the shared RP2350 I²S clocks. J104 takes a floating 8 Ω speaker. U110 LSM6DS3TR-C uses I²C address 0x6A. SW101 is an active-low user key. |
+
+The charge setting is approximately 201 mA typical (890 AΩ divided by 4.42 kΩ). Match it to the actual protected battery pack and verify its allowable charge rate and thermistor curve. The charger's 500 mA input mode shares current with the system. Charge time, simultaneous audio/radio current, converter transient margin and runtime need measurements. As an initial allocation, 0.5 A for the S3 supply, 0.15 A for the RP2350 and 0.15 A for camera and logic total 0.8 A at 3.3 V. At 3.0 V battery and assumed 85% conversion efficiency this alone is about 1.04 A from the pack, before HDMI or audio. This is a design allocation, not measured consumption or a battery recommendation. The HDM​I source output does not include a supply allocation for the OEM driver.
+
+| RP2350A GPIO | Function |
+|---|---|
+| 0, 1, 2, 3 | UART0 TX, RX, CTS, RTS respectively |
+| 4, 5 | Display DDC SDA/SCL |
+| 6, 7, 8 | IMU SDA/SCL/INT1 |
+| 9 | User switch |
+| 10, 11, 21, 24, 25 | I²S BCLK, WS, mic data in, amp data out, amp enable |
+| 12/13, 14/15, 16/17, 18/19 | HSTX D0, clock, D2, D1 differential pairs, positive first |
+| 20, 22, 23 | HDMI HPD, S3 EN and S3 GPIO0 boot control |
+| 26–29 | ADC test pads |
+
+The S3 uses GPIO33/34 for host RX/TX, GPIO1/2 for RTS/CTS, and GPIO43/44 for ROM TX/RX. Camera byte bits 0–7 use S3 GPIO15, 17, 18, 16, 14, 12, 11 and 48. Camera timing is XCLK GPIO10, PCLK GPIO13, VSYNC GPIO38 and HREF GPIO47. SCCB uses GPIO40 SDA and GPIO39 SCL. The [full S3 GPIO map](esp32-gpio-map.json) and [RP2350 GPIO map](gpio-map.json) are in the repository.
+
+The schematic passes [ERC](erc.txt) and the build script compares the module pad numbering with the S3 pin map. The firmware tests trace all eight video outputs through their series resistors to HDMI. The latest [placement DRC](drc.txt) reports 375 unconnected items, zero schematic parity issues, six local clearance errors on U106/U107 and three footprint/silkscreen warnings. See the report for current counts. J101 and the camera LDO footprints came from distributor CAD. Check both against the manufacturer land patterns before changing clearance rules or releasing placement.
+
+Open items before routing release:
+
+- Check the 0.129 mm camera LDO pad gaps against the manufacturer drawing and actual fab stack-up. Confirm regulator inductors, capacitors, fuse behavior and loaded rail margins.
+- Measure glasses arm, driver, charge access, speaker, camera flex and 50 Ω external antenna installation. The radio body is smaller than the board width, but the antenna position and enclosure clearance are still unresolved.
+- Bench test the exact Seeed OV5640 and connector orientation. Check AF current, 2.8 V camera logic margins and cable timing. The setup follows Seeed's direct DVP receive wiring.
+- Identify the original HDMI driver socket, independent power requirements and supported DVI timing before committing the display path.
+- Finish routing and DRC after selecting final placement and stack-up. Prototype and verify full system operation.
+
+Sources: [RP2350 datasheet](https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf), [Raspberry Pi HSTX example](https://github.com/raspberrypi/pico-examples/blob/master/hstx/dvi_out_hstx_encoder/dvi_out_hstx_encoder.c), [ESP32-S3-MINI datasheet](https://documentation.espressif.com/esp32-s3-mini-1_mini-1u_datasheet_en.pdf), [Seeed camera](https://www.seeedstudio.com/OV5640-Camera-for-XIAO-ESP32S3-Sense-With-Heat-Sink-p-5739.html), [Seeed reference schematic](https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/res/XIAO_ESP32S3_ExpBoard_v1.0_SCH.pdf), [J101 footprint source](https://www.lcsc.com/product-detail/C262276.html), [SGM2036](https://www.sg-micro.com/product/SGM2036), [BQ24074](https://www.ti.com/product/BQ24074), [TPS63001/TPS63002](https://www.ti.com/lit/ds/symlink/tps63001.pdf).
+
+Rebuild the schematic and placement using `python rev-b/build_design.py --rev-c`, then export the KiCad netlist to `rev-c/kicad/edith-hdmi.net`. Run `python rev-b/export_and_check.py --rev-c` and run `rev-b/place_board.py --rev-c` with KiCad's bundled Python. The placement script replaces the current PCB. Keep any future routed copy separate from generator output.

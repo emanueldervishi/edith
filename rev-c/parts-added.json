@@ -1,0 +1,1129 @@
+{
+  "J100": {
+    "value": "Regulated 5 V input, 500 mA minimum",
+    "footprint": "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal",
+    "nets": {
+      "1": "+5V_IN",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "J103": {
+    "value": "Protected 4.2 V Li-ion pack with 10k NTC",
+    "footprint": "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal",
+    "nets": {
+      "1": "VBAT",
+      "2": "GND",
+      "3": "BAT_NTC"
+    },
+    "dnp": false
+  },
+  "F100": {
+    "value": "750mA input fuse",
+    "footprint": "Fuse:Fuse_0603_1608Metric",
+    "nets": {
+      "1": "+5V_IN",
+      "2": "CHG_IN"
+    },
+    "dnp": false
+  },
+  "U104": {
+    "value": "BQ24074RGTR",
+    "footprint": "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+    "nets": {
+      "1": "BAT_NTC",
+      "2": "VBAT",
+      "3": "VBAT",
+      "4": "GND",
+      "5": "GND",
+      "6": "CHG_IN",
+      "8": "GND",
+      "10": "SYS_RAW",
+      "11": "SYS_RAW",
+      "12": "CHG_ILIM",
+      "13": "CHG_IN",
+      "16": "CHG_ISET",
+      "17": "GND"
+    },
+    "dnp": false
+  },
+  "R130": {
+    "value": "4.42k / ~201mA",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "CHG_ISET",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "R131": {
+    "value": "3.09k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "CHG_ILIM",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C130": {
+    "value": "10uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "CHG_IN",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C131": {
+    "value": "10uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "VBAT",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C132": {
+    "value": "10uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "SW100": {
+    "value": "Power enable",
+    "footprint": "Button_Switch_SMD:SW_SPDT_PCM12",
+    "nets": {
+      "1": "GND",
+      "2": "SYS_ENABLE",
+      "3": "SYS_RAW"
+    },
+    "dnp": false
+  },
+  "U100": {
+    "value": "TPS63001DRCR",
+    "footprint": "Package_SON:Texas_DRC0010J_ThermalVias",
+    "nets": {
+      "1": "+3V3",
+      "2": "U100_L2",
+      "3": "GND",
+      "4": "U100_L1",
+      "5": "SYS_RAW",
+      "6": "SYS_ENABLE",
+      "7": "GND",
+      "8": "SYS_RAW",
+      "9": "GND",
+      "10": "+3V3",
+      "11": "GND"
+    },
+    "dnp": false
+  },
+  "L100": {
+    "value": "2.2uH / check Isat",
+    "footprint": "Inductor_SMD:L_Wuerth_MAPI-4020",
+    "nets": {
+      "1": "U100_L1",
+      "2": "U100_L2"
+    },
+    "dnp": false
+  },
+  "C140": {
+    "value": "10uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C141": {
+    "value": "22uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C142": {
+    "value": "22uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "U105": {
+    "value": "TPS63002DRCR",
+    "footprint": "Package_SON:Texas_DRC0010J_ThermalVias",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "U105_L2",
+      "3": "GND",
+      "4": "U105_L1",
+      "5": "SYS_RAW",
+      "6": "SYS_ENABLE",
+      "7": "GND",
+      "8": "SYS_RAW",
+      "9": "GND",
+      "10": "+5V_SYS",
+      "11": "GND"
+    },
+    "dnp": false
+  },
+  "L101": {
+    "value": "2.2uH / check Isat",
+    "footprint": "Inductor_SMD:L_Wuerth_MAPI-4020",
+    "nets": {
+      "1": "U105_L1",
+      "2": "U105_L2"
+    },
+    "dnp": false
+  },
+  "C143": {
+    "value": "10uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C144": {
+    "value": "22uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C145": {
+    "value": "22uF / 10V",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "F101": {
+    "value": "100mA HDMI source fuse",
+    "footprint": "Fuse:Fuse_0603_1608Metric",
+    "nets": {
+      "1": "+5V_SYS",
+      "2": "+5V_HDMI"
+    },
+    "dnp": false
+  },
+  "C104": {
+    "value": "100nF / 16V",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+5V_HDMI",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "U101": {
+    "value": "ESP32-S3-MINI-1U-N4R2",
+    "footprint": "RF_Module:ESP32-S2-MINI-1U",
+    "nets": {
+      "4": "WIFI_BOOT",
+      "5": "WIFI_RTS",
+      "6": "WIFI_CTS",
+      "14": "CAM_XCLK_3V3",
+      "15": "CAM_Y8",
+      "16": "CAM_Y7",
+      "17": "CAM_PCLK",
+      "18": "CAM_Y6",
+      "19": "CAM_Y2",
+      "20": "CAM_Y5",
+      "21": "CAM_Y3",
+      "22": "CAM_Y4",
+      "28": "WIFI_RX",
+      "29": "WIFI_TX",
+      "34": "CAM_VSYNC",
+      "35": "CAM_SCL",
+      "36": "CAM_SDA",
+      "39": "ESP_PROG_TX",
+      "40": "ESP_PROG_RX",
+      "27": "CAM_HREF",
+      "30": "CAM_Y9",
+      "1": "GND",
+      "2": "GND",
+      "42": "GND",
+      "43": "GND",
+      "46": "GND",
+      "47": "GND",
+      "48": "GND",
+      "49": "GND",
+      "50": "GND",
+      "51": "GND",
+      "52": "GND",
+      "53": "GND",
+      "54": "GND",
+      "55": "GND",
+      "56": "GND",
+      "57": "GND",
+      "58": "GND",
+      "59": "GND",
+      "60": "GND",
+      "61": "GND",
+      "62": "GND",
+      "63": "GND",
+      "64": "GND",
+      "65": "GND",
+      "3": "+3V3",
+      "45": "WIFI_EN"
+    },
+    "dnp": false
+  },
+  "R100": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "WIFI_EN"
+    },
+    "dnp": false
+  },
+  "R101": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "WIFI_BOOT"
+    },
+    "dnp": false
+  },
+  "C105": {
+    "value": "1uF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "WIFI_EN",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C106": {
+    "value": "22uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C107": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "TP100": {
+    "value": "ESP_PROG_RX",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ESP_PROG_RX"
+    },
+    "dnp": false
+  },
+  "TP101": {
+    "value": "ESP_PROG_TX",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ESP_PROG_TX"
+    },
+    "dnp": false
+  },
+  "TP102": {
+    "value": "WIFI_BOOT",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "WIFI_BOOT"
+    },
+    "dnp": false
+  },
+  "TP103": {
+    "value": "WIFI_EN",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "WIFI_EN"
+    },
+    "dnp": false
+  },
+  "TP104": {
+    "value": "GND",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "GND"
+    },
+    "dnp": false
+  },
+  "J101": {
+    "value": "AFC01-S24FCC-00 / Seeed OV5640 114993115",
+    "footprint": "Edith:FPC-SMD_P0.5-24P_FGS-XJ-H2.0",
+    "nets": {
+      "2": "GND",
+      "3": "CAM_SDA",
+      "4": "CAM_AVDD",
+      "5": "CAM_SCL",
+      "6": "CAM_RESET",
+      "7": "CAM_VSYNC",
+      "8": "CAM_PWDN",
+      "9": "CAM_HREF",
+      "10": "CAM_DVDD",
+      "11": "CAM_IOVDD",
+      "12": "CAM_Y9",
+      "13": "CAM_XCLK",
+      "14": "CAM_Y8",
+      "15": "GND",
+      "16": "CAM_Y7",
+      "17": "CAM_PCLK",
+      "18": "CAM_Y6",
+      "19": "CAM_Y2",
+      "20": "CAM_Y5",
+      "21": "CAM_Y3",
+      "22": "CAM_Y4",
+      "23": "GND",
+      "24": "CAM_AF",
+      "25": "GND",
+      "26": "GND"
+    },
+    "dnp": false
+  },
+  "U106": {
+    "value": "SGM2036-2.8YUDH4G/TR",
+    "footprint": "Edith:UTDFN-4_L1.0-W1.0-P0.63-BL-EP",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "GND",
+      "3": "+3V3",
+      "4": "+3V3",
+      "5": "GND"
+    },
+    "dnp": false
+  },
+  "C150": {
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C152": {
+    "value": "2.2uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "U107": {
+    "value": "SGM2036-1.3YUDH4G/TR",
+    "footprint": "Edith:UTDFN-4_L1.0-W1.0-P0.63-BL-EP",
+    "nets": {
+      "1": "CAM_DVDD",
+      "2": "GND",
+      "3": "+3V3",
+      "4": "+3V3",
+      "5": "GND"
+    },
+    "dnp": false
+  },
+  "C151": {
+    "value": "4.7uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C153": {
+    "value": "2.2uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "CAM_DVDD",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "FB100": {
+    "value": "120R @ 100MHz",
+    "footprint": "Inductor_SMD:L_0603_1608Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "CAM_AVDD"
+    },
+    "dnp": false
+  },
+  "C154": {
+    "value": "2.2uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "CAM_AVDD",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "D100": {
+    "value": "BAT54WS",
+    "footprint": "Diode_SMD:D_SOD-323",
+    "nets": {
+      "1": "CAM_AF",
+      "2": "CAM_IOVDD"
+    },
+    "dnp": false
+  },
+  "C155": {
+    "value": "2.2uF",
+    "footprint": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "CAM_AF",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "R104": {
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "CAM_SDA"
+    },
+    "dnp": false
+  },
+  "R105": {
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "CAM_SCL"
+    },
+    "dnp": false
+  },
+  "R106": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "CAM_RESET"
+    },
+    "dnp": false
+  },
+  "R132": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "GND",
+      "2": "CAM_PWDN"
+    },
+    "dnp": false
+  },
+  "U108": {
+    "value": "SN74LVC1G125DBVR",
+    "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+    "nets": {
+      "1": "GND",
+      "2": "CAM_XCLK_3V3",
+      "3": "GND",
+      "4": "CAM_XCLK",
+      "5": "CAM_IOVDD"
+    },
+    "dnp": false
+  },
+  "C156": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "CAM_IOVDD",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C157": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "CAM_RESET",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "MIC100": {
+    "value": "ICS-43434",
+    "footprint": "Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm",
+    "nets": {
+      "1": "I2S_WS",
+      "2": "GND",
+      "3": "GND",
+      "4": "I2S_BCLK",
+      "5": "+3V3",
+      "6": "I2S_MIC"
+    },
+    "dnp": false
+  },
+  "U109": {
+    "value": "MAX98357AETE+",
+    "footprint": "Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm",
+    "nets": {
+      "1": "I2S_SPK",
+      "3": "GND",
+      "4": "AMP_SD",
+      "7": "SYS_RAW",
+      "8": "SYS_RAW",
+      "9": "SPK_P",
+      "10": "SPK_N",
+      "11": "GND",
+      "14": "I2S_WS",
+      "15": "GND",
+      "16": "I2S_BCLK",
+      "17": "GND"
+    },
+    "dnp": false
+  },
+  "J104": {
+    "value": "8-ohm floating speaker",
+    "footprint": "Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal",
+    "nets": {
+      "1": "SPK_P",
+      "2": "SPK_N"
+    },
+    "dnp": false
+  },
+  "R133": {
+    "value": "0R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "AMP_EN",
+      "2": "AMP_SD"
+    },
+    "dnp": false
+  },
+  "R134": {
+    "value": "100k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "AMP_SD",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C158": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C159": {
+    "value": "10uF",
+    "footprint": "Capacitor_SMD:C_0805_2012Metric",
+    "nets": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C160": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "SYS_RAW",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "U110": {
+    "value": "LSM6DS3TR-C",
+    "footprint": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+    "nets": {
+      "1": "IMU_ADDR",
+      "2": "IMU_SDX",
+      "3": "GND",
+      "4": "IMU_INT",
+      "5": "+3V3",
+      "6": "GND",
+      "7": "GND",
+      "8": "+3V3",
+      "12": "+3V3",
+      "13": "IMU_SCL",
+      "14": "IMU_SDA"
+    },
+    "dnp": false
+  },
+  "R135": {
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "IMU_SDA"
+    },
+    "dnp": false
+  },
+  "R136": {
+    "value": "4.7k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "IMU_SCL"
+    },
+    "dnp": false
+  },
+  "C161": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "C162": {
+    "value": "100nF",
+    "footprint": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "R138": {
+    "value": "0R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "IMU_ADDR",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "R139": {
+    "value": "0R",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "IMU_SDX",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "SW101": {
+    "value": "User button",
+    "footprint": "Button_Switch_SMD:SW_SPST_TL3342",
+    "nets": {
+      "1": "USER_KEY",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "R137": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "USER_KEY"
+    },
+    "dnp": false
+  },
+  "#FLG110": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "+5V_IN"
+    },
+    "dnp": false
+  },
+  "#FLG111": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "CHG_IN"
+    },
+    "dnp": false
+  },
+  "#FLG112": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "CAM_IOVDD"
+    },
+    "dnp": false
+  },
+  "#FLG113": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "CAM_DVDD"
+    },
+    "dnp": false
+  },
+  "#FLG114": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "CAM_AVDD"
+    },
+    "dnp": false
+  },
+  "#FLG115": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "CAM_AF"
+    },
+    "dnp": false
+  },
+  "J102": {
+    "value": "Molex 46765-1001 / MICRO HDMI",
+    "footprint": "Connector_Video:HDMI_Micro-D_Molex_46765-1xxx",
+    "nets": {
+      "1": "HPD_5V",
+      "3": "TMDS_D2_P",
+      "4": "GND",
+      "5": "TMDS_D2_N",
+      "6": "TMDS_D1_P",
+      "7": "GND",
+      "8": "TMDS_D1_N",
+      "9": "TMDS_D0_P",
+      "10": "GND",
+      "11": "TMDS_D0_N",
+      "12": "TMDS_CK_P",
+      "13": "GND",
+      "14": "TMDS_CK_N",
+      "16": "GND",
+      "17": "DDC_SCL_5V",
+      "18": "DDC_SDA_5V",
+      "19": "+5V_HDMI",
+      "SH": "GND"
+    },
+    "dnp": false
+  },
+  "R110": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D0_P",
+      "2": "TMDS_D0_P"
+    },
+    "dnp": false
+  },
+  "R111": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D0_N",
+      "2": "TMDS_D0_N"
+    },
+    "dnp": false
+  },
+  "R112": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_CK_P",
+      "2": "TMDS_CK_P"
+    },
+    "dnp": false
+  },
+  "R113": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_CK_N",
+      "2": "TMDS_CK_N"
+    },
+    "dnp": false
+  },
+  "R114": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D2_P",
+      "2": "TMDS_D2_P"
+    },
+    "dnp": false
+  },
+  "R115": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D2_N",
+      "2": "TMDS_D2_N"
+    },
+    "dnp": false
+  },
+  "R116": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D1_P",
+      "2": "TMDS_D1_P"
+    },
+    "dnp": false
+  },
+  "R117": {
+    "value": "270",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HSTX_D1_N",
+      "2": "TMDS_D1_N"
+    },
+    "dnp": false
+  },
+  "U102": {
+    "value": "TPD4E05U06DQA",
+    "footprint": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+    "nets": {
+      "1": "TMDS_D0_P",
+      "2": "TMDS_D0_N",
+      "3": "GND",
+      "8": "GND",
+      "4": "TMDS_CK_P",
+      "5": "TMDS_CK_N"
+    },
+    "dnp": false
+  },
+  "U103": {
+    "value": "TPD4E05U06DQA",
+    "footprint": "Package_SON:USON-10_2.5x1.0mm_P0.5mm",
+    "nets": {
+      "1": "TMDS_D2_P",
+      "2": "TMDS_D2_N",
+      "3": "GND",
+      "8": "GND",
+      "4": "TMDS_D1_P",
+      "5": "TMDS_D1_N"
+    },
+    "dnp": false
+  },
+  "Q100": {
+    "value": "BSS138",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "nets": {
+      "1": "+3V3",
+      "2": "DDC_SDA_3V3",
+      "3": "DDC_SDA_5V"
+    },
+    "dnp": false
+  },
+  "R120": {
+    "value": "2.2k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "DDC_SDA_3V3"
+    },
+    "dnp": false
+  },
+  "R121": {
+    "value": "2.2k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+5V_HDMI",
+      "2": "DDC_SDA_5V"
+    },
+    "dnp": false
+  },
+  "Q101": {
+    "value": "BSS138",
+    "footprint": "Package_TO_SOT_SMD:SOT-23",
+    "nets": {
+      "1": "+3V3",
+      "2": "DDC_SCL_3V3",
+      "3": "DDC_SCL_5V"
+    },
+    "dnp": false
+  },
+  "R122": {
+    "value": "2.2k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3",
+      "2": "DDC_SCL_3V3"
+    },
+    "dnp": false
+  },
+  "R123": {
+    "value": "2.2k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+5V_HDMI",
+      "2": "DDC_SCL_5V"
+    },
+    "dnp": false
+  },
+  "R124": {
+    "value": "10k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HPD_5V",
+      "2": "HPD_3V3"
+    },
+    "dnp": false
+  },
+  "R125": {
+    "value": "15k",
+    "footprint": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "HPD_3V3",
+      "2": "GND"
+    },
+    "dnp": false
+  },
+  "TP110": {
+    "value": "USB_D+",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "USB_D+"
+    },
+    "dnp": false
+  },
+  "TP111": {
+    "value": "USB_D-",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "USB_D-"
+    },
+    "dnp": false
+  },
+  "TP112": {
+    "value": "GND",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "GND"
+    },
+    "dnp": false
+  },
+  "TP113": {
+    "value": "SWCLK",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "SWCLK"
+    },
+    "dnp": false
+  },
+  "TP114": {
+    "value": "SWD",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "SWD"
+    },
+    "dnp": false
+  },
+  "TP115": {
+    "value": "RUN",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "RUN"
+    },
+    "dnp": false
+  },
+  "TP116": {
+    "value": "+3V3",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "+3V3"
+    },
+    "dnp": false
+  },
+  "TP117": {
+    "value": "I2S_MIC",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "I2S_MIC"
+    },
+    "dnp": false
+  },
+  "TP118": {
+    "value": "I2S_SPK",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "I2S_SPK"
+    },
+    "dnp": false
+  },
+  "TP119": {
+    "value": "AMP_EN",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "AMP_EN"
+    },
+    "dnp": false
+  },
+  "TP120": {
+    "value": "ADC26",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ADC26"
+    },
+    "dnp": false
+  },
+  "TP121": {
+    "value": "ADC27",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ADC27"
+    },
+    "dnp": false
+  },
+  "TP122": {
+    "value": "ADC28",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ADC28"
+    },
+    "dnp": false
+  },
+  "TP123": {
+    "value": "ADC29",
+    "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "ADC29"
+    },
+    "dnp": false
+  },
+  "#FLG100": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "GND"
+    },
+    "dnp": false
+  },
+  "#FLG101": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "+5V_HDMI"
+    },
+    "dnp": false
+  },
+  "#FLG102": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "+1V1"
+    },
+    "dnp": false
+  },
+  "#FLG103": {
+    "value": "PWR_FLAG",
+    "footprint": "",
+    "nets": {
+      "1": "VREG_AVDD"
+    },
+    "dnp": false
+  }
+}

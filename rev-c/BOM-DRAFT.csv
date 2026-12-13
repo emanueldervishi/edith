@@ -1,0 +1,134 @@
+Ref,Value,Footprint,Populate,Release status
+C2,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C3,15p,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C4,15p,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C6,4.7u,Edith:generic_capc1005x50_wide,yes,DRAFT - exact MPN/rating review required
+C7,4.7u,Edith:generic_capc1005x50_wide,yes,DRAFT - exact MPN/rating review required
+C8,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C9,4.7u,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C10,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C11,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C12,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C13,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C14,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C15,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C16,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C17,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C18,100n,Edith:generic_capc1005x50,yes,DRAFT - exact MPN/rating review required
+C19,10u,Edith:generic_capc2012x125,yes,DRAFT - exact MPN/rating review required
+C104,100nF / 16V,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C105,1uF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C106,22uF,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C107,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C130,10uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C131,10uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C132,10uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C140,10uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C141,22uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C142,22uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C143,10uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C144,22uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C145,22uF / 10V,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C150,4.7uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C151,4.7uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C152,2.2uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C153,2.2uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C154,2.2uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C155,2.2uF,Capacitor_SMD:C_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+C156,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C157,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C158,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C159,10uF,Capacitor_SMD:C_0805_2012Metric,yes,DRAFT - exact MPN/rating review required
+C160,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C161,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+C162,100nF,Capacitor_SMD:C_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+D100,BAT54WS,Diode_SMD:D_SOD-323,yes,DRAFT - exact MPN/rating review required
+F100,750mA input fuse,Fuse:Fuse_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+F101,100mA HDMI source fuse,Fuse:Fuse_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+FB100,120R @ 100MHz,Inductor_SMD:L_0603_1608Metric,yes,DRAFT - exact MPN/rating review required
+J100,"Regulated 5 V input, 500 mA minimum",Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,yes,DRAFT - exact MPN/rating review required
+J101,AFC01-S24FCC-00 / Seeed OV5640 114993115,Edith:FPC-SMD_P0.5-24P_FGS-XJ-H2.0,yes,DRAFT - exact MPN/rating review required
+J102,Molex 46765-1001 / MICRO HDMI,Connector_Video:HDMI_Micro-D_Molex_46765-1xxx,yes,DRAFT - exact MPN/rating review required
+J103,Protected 4.2 V Li-ion pack with 10k NTC,Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal,yes,DRAFT - exact MPN/rating review required
+J104,8-ohm floating speaker,Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal,yes,DRAFT - exact MPN/rating review required
+L1,3.3u,Edith:abracon_aota-b201610s3r3-101-t,yes,DRAFT - exact MPN/rating review required
+L100,2.2uH / check Isat,Inductor_SMD:L_Wuerth_MAPI-4020,yes,DRAFT - exact MPN/rating review required
+L101,2.2uH / check Isat,Inductor_SMD:L_Wuerth_MAPI-4020,yes,DRAFT - exact MPN/rating review required
+MIC100,ICS-43434,Sensor_Audio:InvenSense_ICS-43434-6_3.5x2.65mm,yes,DRAFT - exact MPN/rating review required
+Q100,BSS138,Package_TO_SOT_SMD:SOT-23,yes,DRAFT - exact MPN/rating review required
+Q101,BSS138,Package_TO_SOT_SMD:SOT-23,yes,DRAFT - exact MPN/rating review required
+R1,10k,Edith:generic_resc1005x35,DNP,DRAFT - exact MPN/rating review required
+R2,1k,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R3,33,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R4,1k,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R6,1k,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R7,27,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R8,27,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R9,0,Edith:generic_resc1005x35,DNP,DRAFT - exact MPN/rating review required
+R10,0,Edith:generic_resc1005x35,yes,DRAFT - exact MPN/rating review required
+R100,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R101,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R104,4.7k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R105,4.7k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R106,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R110,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R111,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R112,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R113,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R114,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R115,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R116,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R117,270,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R120,2.2k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R121,2.2k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R122,2.2k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R123,2.2k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R124,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R125,15k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R130,4.42k / ~201mA,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R131,3.09k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R132,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R133,0R,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R134,100k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R135,4.7k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R136,4.7k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R137,10k,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R138,0R,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+R139,0R,Resistor_SMD:R_0402_1005Metric,yes,DRAFT - exact MPN/rating review required
+SW1,434133025816,Edith:wurthelek_434133025816,yes,DRAFT - exact MPN/rating review required
+SW2,434133025816,Edith:wurthelek_434133025816,yes,DRAFT - exact MPN/rating review required
+SW100,Power enable,Button_Switch_SMD:SW_SPDT_PCM12,yes,DRAFT - exact MPN/rating review required
+SW101,User button,Button_Switch_SMD:SW_SPST_TL3342,yes,DRAFT - exact MPN/rating review required
+TP100,ESP_PROG_RX,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP101,ESP_PROG_TX,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP102,WIFI_BOOT,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP103,WIFI_EN,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP104,GND,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP110,USB_D+,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP111,USB_D-,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP112,GND,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP113,SWCLK,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP114,SWD,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP115,RUN,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP116,+3V3,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP117,I2S_MIC,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP118,I2S_SPK,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP119,AMP_EN,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP120,ADC26,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP121,ADC27,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP122,ADC28,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+TP123,ADC29,TestPoint:TestPoint_Pad_D1.0mm,yes,DRAFT - exact MPN/rating review required
+U1,RP2350A,Edith:rpi_rp2350a_vias,yes,DRAFT - exact MPN/rating review required
+U3,W25Q128JVSIQ,Edith:generic_soic127p790x195-8,yes,DRAFT - exact MPN/rating review required
+U100,TPS63001DRCR,Package_SON:Texas_DRC0010J_ThermalVias,yes,DRAFT - exact MPN/rating review required
+U101,ESP32-S3-MINI-1U-N4R2,RF_Module:ESP32-S2-MINI-1U,yes,DRAFT - exact MPN/rating review required
+U102,TPD4E05U06DQA,Package_SON:USON-10_2.5x1.0mm_P0.5mm,yes,DRAFT - exact MPN/rating review required
+U103,TPD4E05U06DQA,Package_SON:USON-10_2.5x1.0mm_P0.5mm,yes,DRAFT - exact MPN/rating review required
+U104,BQ24074RGTR,Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm,yes,DRAFT - exact MPN/rating review required
+U105,TPS63002DRCR,Package_SON:Texas_DRC0010J_ThermalVias,yes,DRAFT - exact MPN/rating review required
+U106,SGM2036-2.8YUDH4G/TR,Edith:UTDFN-4_L1.0-W1.0-P0.63-BL-EP,yes,DRAFT - exact MPN/rating review required
+U107,SGM2036-1.3YUDH4G/TR,Edith:UTDFN-4_L1.0-W1.0-P0.63-BL-EP,yes,DRAFT - exact MPN/rating review required
+U108,SN74LVC1G125DBVR,Package_TO_SOT_SMD:SOT-23-5,yes,DRAFT - exact MPN/rating review required
+U109,MAX98357AETE+,Package_DFN_QFN:TQFN-16-1EP_3x3mm_P0.5mm_EP1.23x1.23mm,yes,DRAFT - exact MPN/rating review required
+U110,LSM6DS3TR-C,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,yes,DRAFT - exact MPN/rating review required
+X1,12MHz,Edith:generic_xtalcc320x250x80-4,yes,DRAFT - exact MPN/rating review required

@@ -11,6 +11,8 @@ fp-info-cache
 *.ses
 *.log
 __pycache__/
+/firmware/rp2350/build/
+/firmware/esp32/build/
 
 # Third-party checkouts and local routing runtimes.
 /research/monocle-fpga/

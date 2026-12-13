@@ -1,4 +1,16 @@
-> **Current design: [Rev B — HDMI port-to-port controller](rev-b/README.md).** The material below is the superseded direct-Sony reference study. Do not use its ribbon mapping for Rev B.
+> **Current design: EDITH Rev C.** Start with the [journal](JOURNAL.md) and [Rev C hardware guide](rev-c/README.md).
+
+| Looking for | Open |
+|---|---|
+| Build diary, timeline and milestones | [JOURNAL.md](JOURNAL.md) |
+| KiCad schematic and placement | [EDITH Rev C project](rev-c/kicad/edith-hdmi.kicad_pro) |
+| Hardware decisions, sources and pin maps | [Rev C guide](rev-c/README.md) |
+| RP2350 and ESP32-S3 firmware | [Firmware instructions](firmware/README.md) |
+| Glasses frame and electronics tray | [Mechanical model](mechanical/README.md) |
+| Bench and design verification | [Test plan](tests/README.md) |
+| Previous HDMI draft | [Rev B](rev-b/README.md) |
+
+The material below describes the archived direct-Sony reference study. EDITH Rev C uses the existing Sony HDMI driver.
 
 # Edith: RP2350 glasses controller research and KiCad starter
 

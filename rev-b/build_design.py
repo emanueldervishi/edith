@@ -3,8 +3,13 @@ Run using system Python with sexpdata. PCB placement is a separate script.
 """
 from pathlib import Path
 import sexpdata as s, json, uuid, copy, math
+import argparse
 
-R=Path(__file__).resolve().parent
+BASE=Path(__file__).resolve().parent
+parser=argparse.ArgumentParser()
+parser.add_argument('--rev-c',action='store_true')
+rev_c=parser.parse_args().rev_c
+R=BASE.parent/'rev-c' if rev_c else BASE
 K=R/'kicad'; K.mkdir(exist_ok=True)
 LIB=Path('C:/Program Files/KiCad/9.0/share/kicad/symbols')
 S=s.Symbol
@@ -19,7 +24,7 @@ def clean(a):
  return [z for v in a if (z:=clean(v)) is not None]
 
 # Retain and re-use the manufacturer's physical land patterns, not guessed packages.
-original_pcb=s.loads(next((R/'research/rp2350a-reference').rglob('*.kicad_pcb')).read_text())
+original_pcb=s.loads(next((BASE/'research/rp2350a-reference').rglob('*.kicad_pcb')).read_text())
 fps={}; libdir=K/'Edith.pretty';libdir.mkdir(exist_ok=True)
 for fp in original_pcb:
  if not isinstance(fp,list) or str(fp[0])!='footprint':continue
@@ -41,7 +46,7 @@ for fp in original_pcb:
     a=key(v,'at');v[1]=str((1 if a[2]<0 else 3)+(1 if a[1]>0 else 0))
  (libdir/(name+'.kicad_mod')).write_text(s.dumps(obj))
 
-d=s.loads((K/'core.kicad_sch').read_text())
+d=s.loads((BASE/'kicad/core.kicad_sch').read_text())
 rid=key(d,'uuid')[1]
 key(d,'paper')[1]='A1'
 title=key(d,'title_block'); title[:]=parse('(title_block (title "EDITH Rev B - RP2350A / Wi-Fi / HDMI cable") (date "2026-11-15") (rev "B-DRAFT") (comment 1 "Electrical and placement draft. NOT fabrication released.") (comment 2 "Core derived from Raspberry Pi Ltd minimal reference, MIT."))')
@@ -62,6 +67,11 @@ symbols=key(d,'lib_symbols')
 # All names below are electrical nets, shared with the retained core labels.
 gp={0:'WIFI_RX',1:'WIFI_TX',2:'WIFI_RTS',3:'WIFI_CTS',4:'DDC_SDA_3V3',5:'DDC_SCL_3V3',6:'CAM_SDA',7:'CAM_SCL',8:'CAM_MISO',9:'CAM_CS',10:'CAM_SCK',11:'CAM_MOSI',12:'HSTX_D0_P',13:'HSTX_D0_N',14:'HSTX_CK_P',15:'HSTX_CK_N',16:'HSTX_D2_P',17:'HSTX_D2_N',18:'HSTX_D1_P',19:'HSTX_D1_N',20:'HPD_3V3',21:'SPARE21',22:'WIFI_EN',23:'WIFI_BOOT',24:'SPARE24',25:'SPARE25',26:'ADC26',27:'ADC27',28:'ADC28',29:'ADC29'}
 rename={f'GPIO{i}'+(f'_ADC{i-26}' if i>=26 else ''):n for i,n in gp.items()}
+if rev_c:
+ gp.update({6:'IMU_SDA',7:'IMU_SCL',8:'IMU_INT',9:'USER_KEY',10:'I2S_BCLK',11:'I2S_WS',21:'I2S_MIC',24:'I2S_SPK',25:'AMP_EN'})
+ rename={f'GPIO{i}'+(f'_ADC{i-26}' if i>=26 else ''):n for i,n in gp.items()}
+ key(d,'paper')[1]='A0'
+ title[:]=parse('(title_block (title "EDITH Rev C - RP2350A / ESP32-S3 / OV5640") (rev "C-DRAFT") (comment 1 "Schematic development. Core derived from Raspberry Pi minimal reference, MIT."))')
 for x in d:
  if isinstance(x,list) and str(x[0])=='label':x[1]=rename.get(x[1],x[1])
  if isinstance(x,list) and str(x[0])=='symbol':
@@ -142,47 +152,53 @@ def tp(ref,net,x,y):return component('Connector','TestPoint',ref,net,x,y,{'1':ne
 
 addtext('RP2350A CORE / 16 MB FLASH / 12 MHz / USB / SWD',18,15,2.5)
 addtext('HSTX video uses GPIO12-19. R9 is DNP in upstream reference; leave DNP.\nNo OLED power rails here: the existing Sony driver retains that function.',18,25)
-addtext('External regulated 5 V prototype. No battery charger fitted.\nDo not apply raw Li-ion to this 5 V-only input.\nDriver-board power requirement remains unverified.',18,50)
-addtext('USB programming pads; connect ground and D+/D-.\nUse the dedicated 5 V input. No USB VBUS connection is provided.',18,74)
+if not rev_c:
+ addtext('External regulated 5 V prototype. No battery charger fitted.\nDo not apply raw Li-ion to this 5 V-only input.\nDriver-board power requirement remains unverified.',18,50)
+addtext('RP2350 USB programming pads carry D+/D- and ground.\nPower the controller through its dedicated power input.',18,74)
 
-# Source power: buck converter replaces the reference's hot linear regulator.
-component('Regulator_Switching','AP63203WU','U100','AP63203WU-7 / 3V3',455,55,{'1':'+3V3','2':'+5V_SYS','3':'+5V_SYS','4':'GND','5':'BUCK_SW','6':'BUCK_BST'})
-component('Device','L','L100','TBD 3.9uH / Isat>=3.5A',505,55,{'1':'BUCK_SW','2':'+3V3'},'Inductor_SMD:L_Wuerth_MAPI-4020')
-cap('C100','100nF / 16V','BUCK_BST','BUCK_SW',495,85)
-cap('C101','10uF / 10V','+5V_SYS','GND',420,95,'0805_2012')
-cap('C102','22uF / 6.3V','+3V3','GND',535,95,'0805_2012')
-cap('C103','22uF / 6.3V','+3V3','GND',575,95,'0805_2012')
-component('Connector_Generic','Conn_01x02','J100','5V INPUT / keyed cable',425,140,{'1':'+5V_IN','2':'GND'},'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal')
-component('Device','Fuse','F100','1A fuse / rating provisional',470,140,{'1':'+5V_IN','2':'+5V_SYS'},'Fuse:Fuse_0603_1608Metric')
-component('Device','Fuse','F101','100mA HDMI source fuse',530,140,{'1':'+5V_SYS','2':'+5V_HDMI'},'Fuse:Fuse_0603_1608Metric')
-cap('C104','100nF / 16V','+5V_HDMI','GND',575,140)
-addtext('5 V -> 3.3 V BUCK / 2 A IC RATING',405,17,2.5)
-addtext('Actual continuous load is thermally limited; verify on the slim PCB.\nL100: select exact 3.9uH part with Isat >=3.5A and low DCR.\nHDMI +5V is for source signalling, NOT the display power budget.',405,170)
+# Rev C hardware replaces the Rev B power, Wi-Fi and buffered camera blocks.
+if rev_c:
+ from runpy import run_path
+ run_path(str(R/'hardware.py'),init_globals=globals())
+else:
+ # Source power: buck converter replaces the reference's hot linear regulator.
+ component('Regulator_Switching','AP63203WU','U100','AP63203WU-7 / 3V3',455,55,{'1':'+3V3','2':'+5V_SYS','3':'+5V_SYS','4':'GND','5':'BUCK_SW','6':'BUCK_BST'})
+ component('Device','L','L100','TBD 3.9uH / Isat>=3.5A',505,55,{'1':'BUCK_SW','2':'+3V3'},'Inductor_SMD:L_Wuerth_MAPI-4020')
+ cap('C100','100nF / 16V','BUCK_BST','BUCK_SW',495,85)
+ cap('C101','10uF / 10V','+5V_SYS','GND',420,95,'0805_2012')
+ cap('C102','22uF / 6.3V','+3V3','GND',535,95,'0805_2012')
+ cap('C103','22uF / 6.3V','+3V3','GND',575,95,'0805_2012')
+ component('Connector_Generic','Conn_01x02','J100','5V INPUT / keyed cable',425,140,{'1':'+5V_IN','2':'GND'},'Connector_JST:JST_SH_SM02B-SRSS-TB_1x02-1MP_P1.00mm_Horizontal')
+ component('Device','Fuse','F100','1A fuse / rating provisional',470,140,{'1':'+5V_IN','2':'+5V_SYS'},'Fuse:Fuse_0603_1608Metric')
+ component('Device','Fuse','F101','100mA HDMI source fuse',530,140,{'1':'+5V_SYS','2':'+5V_HDMI'},'Fuse:Fuse_0603_1608Metric')
+ cap('C104','100nF / 16V','+5V_HDMI','GND',575,140)
+ addtext('5 V -> 3.3 V BUCK / 2 A IC RATING',405,17,2.5)
+ addtext('Actual continuous load is thermally limited; verify on the slim PCB.\nL100: select exact 3.9uH part with Isat >=3.5A and low DCR.\nHDMI +5V is for source signalling, NOT the display power budget.',405,170)
 
-# Wi-Fi module is rotated on the PCB to fit its 14.3 mm side across the arm.
-wifi={'1':'+3V3','2':'WIFI_EN','3':'WIFI_RTS','4':'WIFI_CTS','5':'WIFI_RX','6':'WIFI_TX','7':'ESP_IO8','8':'WIFI_BOOT','9':'GND','10':'ESP_IO10','11':'ESP_PROG_RX','12':'ESP_PROG_TX','13':'GND','14':'ESP_IO18','15':'ESP_IO3','16':'ESP_IO2','17':'ESP_IO1','18':'ESP_IO0','19':'GND'}
-for n in ['10','13','14','15','17','18']:wifi.pop(n)
-component('RF_Module','ESP32-C3-WROOM-02U','U101','ESP32-C3-WROOM-02U-N4',465,250,wifi)
-for ref,net,x in [('R100','WIFI_EN',535),('R101','WIFI_BOOT',565),('R102','ESP_IO2',595),('R103','ESP_IO8',625)]:res(ref,'10k','+3V3',net,x,225)
-cap('C105','1uF','WIFI_EN','GND',535,260)
-cap('C106','10uF / 6.3V','+3V3','GND',575,260,'0805_2012')
-cap('C107','100nF','+3V3','GND',610,260)
-for i,net in enumerate(['ESP_PROG_RX','ESP_PROG_TX','WIFI_BOOT','WIFI_EN','GND']):tp('TP'+str(100+i),net,420+i*35,310)
-addtext('WI-FI / EXTERNAL 2.4 GHz ANTENNA',405,195,2.5)
-addtext('Host UART: RP TX -> ESP GPIO6; RP RX <- ESP GPIO7.\nFlow control: RP CTS <- ESP GPIO4; RP RTS -> ESP GPIO5.\nConfigure coprocessor firmware for these UART pins. Programming UART is GPIO20/21.\nRP firmware must release EN/BOOT during startup; boot strap pull-ups are fitted.\nExternal antenna and RF connector cable clearance are required.',405,335)
+ # Wi-Fi module is rotated on the PCB to fit its 14.3 mm side across the arm.
+ wifi={'1':'+3V3','2':'WIFI_EN','3':'WIFI_RTS','4':'WIFI_CTS','5':'WIFI_RX','6':'WIFI_TX','7':'ESP_IO8','8':'WIFI_BOOT','9':'GND','10':'ESP_IO10','11':'ESP_PROG_RX','12':'ESP_PROG_TX','13':'GND','14':'ESP_IO18','15':'ESP_IO3','16':'ESP_IO2','17':'ESP_IO1','18':'ESP_IO0','19':'GND'}
+ for n in ['10','13','14','15','17','18']:wifi.pop(n)
+ component('RF_Module','ESP32-C3-WROOM-02U','U101','ESP32-C3-WROOM-02U-N4',465,250,wifi)
+ for ref,net,x in [('R100','WIFI_EN',535),('R101','WIFI_BOOT',565),('R102','ESP_IO2',595),('R103','ESP_IO8',625)]:res(ref,'10k','+3V3',net,x,225)
+ cap('C105','1uF','WIFI_EN','GND',535,260)
+ cap('C106','10uF / 6.3V','+3V3','GND',575,260,'0805_2012')
+ cap('C107','100nF','+3V3','GND',610,260)
+ for i,net in enumerate(['ESP_PROG_RX','ESP_PROG_TX','WIFI_BOOT','WIFI_EN','GND']):tp('TP'+str(100+i),net,420+i*35,310)
+ addtext('WI-FI / EXTERNAL 2.4 GHz ANTENNA',405,195,2.5)
+ addtext('Host UART: RP TX -> ESP GPIO6; RP RX <- ESP GPIO7.\nFlow control: RP CTS <- ESP GPIO4; RP RTS -> ESP GPIO5.\nConfigure coprocessor firmware for these UART pins. Programming UART is GPIO20/21.\nRP firmware must release EN/BOOT during startup; boot strap pull-ups are fitted.\nExternal antenna and RF connector cable clearance are required.',405,335)
 
-# Camera is a custom cable interface to a buffered SPI camera, NOT MIPI CSI.
-cam={'1':'+3V3','2':'GND','3':'CAM_SCK','4':'CAM_MOSI','5':'CAM_MISO','6':'CAM_CS','7':'CAM_SDA','8':'CAM_SCL'}
-component('Connector_Generic','Conn_01x08','J101','SPI CAMERA / CUSTOM PINOUT',705,245,cam,'Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal')
-res('R104','4.7k','+3V3','CAM_SDA',680,290);res('R105','4.7k','+3V3','CAM_SCL',720,290)
-res('R106','10k','+3V3','CAM_CS',760,290)
-cap('C108','10uF','+3V3','GND',680,330,'0805_2012');cap('C109','100nF','+3V3','GND',720,330)
-addtext('BUFFERED SPI CAMERA',660,195,2.5)
-addtext('Cable pin map is custom: adapt to the selected camera.\nArducam buffered SPI module is a candidate.\nNot compatible with bare CSI camera ribbons.',660,355)
+ # Camera is a custom cable interface to a buffered SPI camera, NOT MIPI CSI.
+ cam={'1':'+3V3','2':'GND','3':'CAM_SCK','4':'CAM_MOSI','5':'CAM_MISO','6':'CAM_CS','7':'CAM_SDA','8':'CAM_SCL'}
+ component('Connector_Generic','Conn_01x08','J101','SPI CAMERA / CUSTOM PINOUT',705,245,cam,'Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal')
+ res('R104','4.7k','+3V3','CAM_SDA',680,290);res('R105','4.7k','+3V3','CAM_SCL',720,290)
+ res('R106','10k','+3V3','CAM_CS',760,290)
+ cap('C108','10uF','+3V3','GND',680,330,'0805_2012');cap('C109','100nF','+3V3','GND',720,330)
+ addtext('BUFFERED SPI CAMERA',660,195,2.5)
+ addtext('Cable pin map is custom: adapt to the selected camera.\nArducam buffered SPI module is a candidate.\nNot compatible with bare CSI camera ribbons.',660,355)
 
 # Micro-HDMI Type D has different contact numbering from Type A.
 hdmi={'1':'HPD_5V','3':'TMDS_D2_P','4':'GND','5':'TMDS_D2_N','6':'TMDS_D1_P','7':'GND','8':'TMDS_D1_N','9':'TMDS_D0_P','10':'GND','11':'TMDS_D0_N','12':'TMDS_CK_P','13':'GND','14':'TMDS_CK_N','16':'GND','17':'DDC_SCL_5V','18':'DDC_SDA_5V','19':'+5V_HDMI','SH':'GND'}
-component('Connector','HDMI_D_1.4','J102','Molex 46765-1001 / MICRO HDMI',710,82,hdmi,'Connector_Video:HDMI_Micro-D_Molex_46765-1xxx')
+component('Connector','HDMI_D_1.4','J102','Molex 46765-1001 / MICRO HDMI',1090 if rev_c else 710,82,hdmi,'Connector_Video:HDMI_Micro-D_Molex_46765-1xxx')
 for i,n in enumerate(['D0_P','D0_N','CK_P','CK_N','D2_P','D2_N','D1_P','D1_N']):res('R'+str(110+i),'270','HSTX_'+n,'TMDS_'+n,30+i*43,305)
 addtext('HSTX -> DVI-D OVER MICRO-HDMI',18,260,2.5)
 addtext('Direct resistor output follows Raspberry Pi HSTX example. Compatibility must be tested.\nNo HDMI audio, HDCP, CEC, ARC or Ethernet is implemented. Use an HDMI-rated short ribbon assembly.\nThe existing driver must accept the selected DVI video mode; panel resolution alone does not establish this.',18,270)
@@ -211,14 +227,17 @@ addtext('DDC EDID LEVEL TRANSLATION / HPD DIVIDER',275,350,2)
 addtext('Sink +5 V domain must not reach RP2350 inputs directly.\nVerify DDC rise time with the actual cable. ESD on control/power lines\nremains a release-review item; high-speed arrays are included above.',275,455)
 
 # Debug pads and spare GPIO access; no bulky headers along the arm.
-for i,n in enumerate(['USB_D+','USB_D-','GND','SWCLK','SWD','RUN','+3V3','SPARE21','SPARE24','SPARE25','ADC26','ADC27','ADC28','ADC29']):
+debug_nets=['USB_D+','USB_D-','GND','SWCLK','SWD','RUN','+3V3',gp[21],gp[24],gp[25],'ADC26','ADC27','ADC28','ADC29']
+for i,n in enumerate(debug_nets):
  tp('TP'+str(110+i),n,30+(i%7)*43,480+(i//7)*32)
 addtext('PROGRAM / TEST PADS',18,460,2)
-addtext('Rev B supersedes the direct-Sony ribbon concept.\nDriver-board HDMI port stays installed. No port-replacement interposer.\nBoard envelope 80 x 16 mm is provisional. Existing driver fit is separate.\nNo battery charging or driver-board supply connection is assumed.\nDo not fabricate: receiver compatibility, mechanical fit, routing, thermal\nand electrical validation are still outstanding.',610,420,1.8)
+if not rev_c:
+ addtext('Rev B supersedes the direct-Sony ribbon concept.\nDriver-board HDMI port stays installed. No port-replacement interposer.\nBoard envelope 80 x 16 mm is provisional. Existing driver fit is separate.\nNo battery charging or driver-board supply connection is assumed.\nDo not fabricate: receiver compatibility, mechanical fit, routing, thermal\nand electrical validation are still outstanding.',610,420,1.8)
 
 # ERC declarations for known passive power paths: external input, fused paths,
 # buck output after L100, RP2350 core output after L1, and filtered VREG_AVDD.
-for i,n in enumerate(['GND','+5V_SYS','+5V_HDMI','+3V3','+1V1','VREG_AVDD']):
+flag_nets=['GND','+5V_HDMI','+1V1','VREG_AVDD'] if rev_c else ['GND','+5V_SYS','+5V_HDMI','+3V3','+1V1','VREG_AVDD']
+for i,n in enumerate(flag_nets):
  component('power','PWR_FLAG','#FLG'+str(100+i),'PWR_FLAG',430+(i%3)*48,500+(i//3)*25,{'1':n},'')
 
 # Export local library definitions for editability and ERC library checks.
@@ -240,5 +259,5 @@ for name,objs in bylib.items():
 (K/'edith-hdmi.kicad_pro').write_text(json.dumps({'meta':{'filename':'edith-hdmi.kicad_pro','version':1}},indent=2))
 (R/'parts-added.json').write_text(json.dumps(manifest,indent=2))
 (R/'gpio-map.json').write_text(json.dumps(gp,indent=2))
-print('Generated Rev B electrical draft with',len(manifest),'additional components.')
+print('Generated Rev', 'C' if rev_c else 'B', 'electrical draft with',len(manifest),'added symbols.')
 

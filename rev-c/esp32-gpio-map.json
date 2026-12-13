@@ -1,0 +1,23 @@
+{
+  "0": "WIFI_BOOT",
+  "1": "WIFI_RTS",
+  "2": "WIFI_CTS",
+  "10": "CAM_XCLK_3V3",
+  "11": "CAM_Y8",
+  "12": "CAM_Y7",
+  "13": "CAM_PCLK",
+  "14": "CAM_Y6",
+  "15": "CAM_Y2",
+  "16": "CAM_Y5",
+  "17": "CAM_Y3",
+  "18": "CAM_Y4",
+  "33": "WIFI_RX",
+  "34": "WIFI_TX",
+  "38": "CAM_VSYNC",
+  "39": "CAM_SCL",
+  "40": "CAM_SDA",
+  "43": "ESP_PROG_TX",
+  "44": "ESP_PROG_RX",
+  "47": "CAM_HREF",
+  "48": "CAM_Y9"
+}

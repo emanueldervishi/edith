@@ -1,0 +1,23 @@
+# EDITH build journal
+
+EDITH is a wearable glasses prototype with an RP2350A display controller, an ESP32-S3 camera and wireless coprocessor, and an existing Sony ECX336CN HDMI driver. This journal records what changed, what evidence exists, and what still needs a bench test.
+
+| Date | Work | Evidence |
+|---|---|---|
+| 2026-11-15 | Investigated direct Sony panel drive. Switched to the existing HDMI driver because its input was a better defined integration point. Drafted Rev B in KiCad and tried placement and routing. | [Rev B status](rev-b/STATUS.md) |
+| Before Rev C | Saved the design and review notes in the first Git checkpoint, `7b83749`. The review found that package pin numbers were reported as GPIO numbers. The existing schematic already used GPIO12–19. | [HSTX correction](rev-b/CORRECTIONS.md) |
+| 2026-12-12 | Started Rev C on its own branch. Added the S3, OV5640 connector and rails, battery charging and power path, speaker, microphone, IMU and a user button. Generated the schematic, refreshed placement, and added firmware and a parametric glasses model. | [Hardware guide](rev-c/README.md), [firmware](firmware/README.md), [mechanical model](mechanical/README.md) |
+| 2026-12-12 | The project owner reported Hack Club funding approval. Added this journal, a repository index and a test plan. | [Repository index](README.md), [test plan](tests/README.md) |
+| 2026-12-12 | Built both bring-up targets, ran the three source tests and rendered the OpenSCAD frame, trays and lids. Rev C ERC passed. Its placement DRC remains open with 375 unrouted items and nine placement violations. | [Firmware build instructions](firmware/README.md), [CAD preview](mechanical/assembly-preview.png), [ERC](rev-c/erc.txt), [DRC](rev-c/drc.txt) |
+
+The dates above are project milestones. No work hours, expenses or physical test results have been inferred.
+
+| Milestone | Done when | State |
+|---|---|---|
+| Electrical draft | ERC passes and netlist matches the documented hardware mapping | ERC and source checks pass. Placement DRC remains open. |
+| Fit and parts | Driver, camera, battery, speaker and antenna measured. Print the enclosure with dummy hardware and check access and cable bends. | CAD uses placeholders |
+| Bench compatibility | Known-good HDMI source drives the Sony board. S3 captures JPEG from the selected OV5640. Confirm pack polarity, NTC and load budget. | Hardware tests pending |
+| PCB layout | Place the exact parts and route following the agreed stack-up. Verify return paths, regulator loops, controlled impedance, and DRC. | Placement only |
+| Prototype bring-up | Check rails with a current-limited supply. Flash both processors and exercise video, capture, radio, IMU, audio and controls. Measure power and heat. | Pending |
+
+For a new journal entry, record the date, actual time spent if tracked, changes, evidence such as a commit or test log, and the next unresolved question.
