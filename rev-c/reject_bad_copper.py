@@ -16,6 +16,8 @@ def main():
     parser.add_argument("board", type=Path)
     parser.add_argument("drc", type=Path)
     parser.add_argument("--protect-board", type=Path)
+    parser.add_argument("--trim-dangling", action="store_true",
+                        help="Also trim flagged open trace ends no more than 0.5 mm long")
     args = parser.parse_args()
     app = wx.App(False)
     board = pcb.LoadBoard(str(args.board.resolve()))
@@ -27,13 +29,17 @@ def main():
         protected.update(item.m_Uuid.AsString() for item in known_good.GetTracks())
     rejected = {}
     for violation in report["violations"]:
-        if violation["severity"] != "error":
+        dangling = args.trim_dangling and violation["type"]=="track_dangling"
+        if violation["severity"] != "error" and not dangling:
             continue
         candidates = [tracks[item["uuid"]] for item in violation["items"] if item["uuid"] in tracks]
         if any(copper.m_Uuid.AsString() in rejected for copper in candidates):
             continue
         options = [copper for copper in candidates
                    if not copper.IsLocked() and copper.m_Uuid.AsString() not in protected]
+        if dangling:
+            options = [copper for copper in options
+                       if not isinstance(copper, pcb.PCB_VIA) and copper.GetLength()<=pcb.FromMM(.5)]
         if not options:
             print(f"No unlocked segment to remove for {violation['type']}")
             continue

@@ -6,8 +6,8 @@
   ],
   "thickness_mm": 0.8,
   "footprints": 133,
-  "tracks": 1538,
-  "vias": 204,
+  "tracks": 2407,
+  "vias": 245,
   "placements": [
     [
       "C10",
