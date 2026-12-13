@@ -1,0 +1,37 @@
+from pathlib import Path
+import sexpdata as s,json,csv
+r=Path(__file__).resolve().parent
+d=s.loads((r/'kicad/edith-hdmi.net').read_text())
+def k(a,n):return next((x for x in a if isinstance(x,list) and str(x[0])==n),None)
+out={'components':[],'nets':[]}
+sch=s.loads((r/'kicad/edith-hdmi.kicad_sch').read_text()); state={}
+for a in sch:
+ if isinstance(a,list) and str(a[0])=='symbol':
+  p=next(x for x in a if isinstance(x,list) and str(x[0])=='property' and x[1]=='Reference')
+  state[p[2]]={'uuid':k(a,'uuid')[1],'dnp':str(k(a,'dnp')[1])=='yes' if k(a,'dnp') else False}
+out['root_uuid']=k(sch,'uuid')[1]
+for c in k(d,'components')[1:]:
+ obj={n:k(c,n)[1] if k(c,n) else '' for n in ['ref','value','footprint']}
+ obj.update(state.get(obj['ref'],{}));out['components'].append(obj)
+for n in k(d,'nets')[1:]:
+ nodes=[]
+ for x in n:
+  if isinstance(x,list) and str(x[0])=='node':nodes.append({t:k(x,t)[1] for t in ['ref','pin']})
+ out['nets'].append({'name':k(n,'name')[1],'nodes':nodes})
+lookup={(x['ref'],x['pin']):n['name'].lstrip('/') for n in out['nets'] for x in n['nodes']}
+# Independent datasheet/official-example invariants, not ERC suppression.
+for pin,net in {'1':'HPD_5V','3':'TMDS_D2_P','5':'TMDS_D2_N','6':'TMDS_D1_P','8':'TMDS_D1_N','9':'TMDS_D0_P','11':'TMDS_D0_N','12':'TMDS_CK_P','14':'TMDS_CK_N','17':'DDC_SCL_5V','18':'DDC_SDA_5V','19':'+5V_HDMI'}.items():assert lookup['J102',pin]==net,(pin,lookup['J102',pin])
+for pin in ['4','7','10','13','16','SH']:assert lookup['J102',pin]=='GND'
+for pin in ['9','19']:assert lookup['U101',pin]=='GND'
+for pin in ['13','14']:assert lookup['U101',pin].startswith('unconnected-')
+for pin,net in {'16':'HSTX_D0_P','17':'HSTX_D0_N','18':'HSTX_CK_P','19':'HSTX_CK_N','27':'HSTX_D2_P','28':'HSTX_D2_N','29':'HSTX_D1_P','31':'HSTX_D1_N'}.items():assert lookup['U1',pin]==net
+for i in range(8):
+ vals=[lookup['R'+str(110+i),p] for p in ['1','2']]
+ assert vals[0].startswith('HSTX_') and vals[1].startswith('TMDS_')
+assert state['R9']['dnp'], 'R9 must not connect GPIO0 to flash chip select'
+(r/'board-netlist.json').write_text(json.dumps(out,indent=2))
+with (r/'BOM-DRAFT.csv').open('w',newline='') as f:
+ w=csv.writer(f);w.writerow(['Ref','Value','Footprint','Populate','Release status'])
+ w.writerows((c['ref'],c['value'],c['footprint'],'DNP' if c['dnp'] else 'yes','DRAFT - exact MPN/rating review required') for c in out['components'])
+print('Checked Type D pin map, HSTX mapping, series resistors, Wi-Fi grounds/USB NCs and flash-CS DNP.')
+print(len(out['components']),'components;',len(out['nets']),'nets.')

@@ -1,0 +1,23 @@
+# KiCad local settings, locks, caches and automatic backups.
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+
+# Generated handoff archives and routing trials.
+/edith-preliminary-design.zip
+/edith-rev-b-KiCad-DRAFT.zip
+*.dsn
+*.ses
+*.log
+__pycache__/
+
+# Third-party checkouts and local routing runtimes.
+/research/monocle-fpga/
+/research/monocle-micropython/
+/rev-b/research/freerouting/
+/rev-b/research/freerouting-*.jar
+/rev-b/research/freerouting-cli.zip
+/rev-b/research/jre25/
+/rev-b/research/jre25.zip
+/rev-b/research/router-*/

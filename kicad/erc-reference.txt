@@ -1,0 +1,74 @@
+ERC report (2026-11-15T05:08:44-0800, Encoding UTF8)
+
+***** Sheet /
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 78.74 mm): Label 'MCLK_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 81.28 mm): Label 'XHD_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 83.82 mm): Label 'XVD_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 91.44 mm): Label 'DD7_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 93.98 mm): Label 'DD6_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 96.52 mm): Label 'DD5_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 99.06 mm): Label 'DD4_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 101.60 mm): Label 'DD3_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 104.14 mm): Label 'DD2_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 106.68 mm): Label 'DD1_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 109.22 mm): Label 'DD0_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 111.76 mm): Label 'DD15_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 114.30 mm): Label 'DD14_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 116.84 mm): Label 'DD13_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 119.38 mm): Label 'DD12_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 121.92 mm): Label 'DD11_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 124.46 mm): Label 'DD10_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 127.00 mm): Label 'DD9_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 129.54 mm): Label 'DD8_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 154.94 mm): Label 'SPI_CLK_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 157.48 mm): Label 'SPI_CS_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 160.02 mm): Label 'SPI_MOSI_1V8'
+[label_dangling]: Label not connected to anything
+    ; error
+    @(76.20 mm, 162.56 mm): Label 'SPI_MISO_1V8'
+
+ ** ERC messages: 23  Errors 23  Warnings 0
