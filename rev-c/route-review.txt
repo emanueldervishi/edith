@@ -1,0 +1,17 @@
+4 copper layers, 163 vias, 1200 track segments.
+Video segment totals in mm. Totals include ESD branches and exclude vertical via length.
+Lane   HSTX + / -    TMDS + / -    HSTX layers + / -              TMDS layers + / -
+D0      0.00/ 14.22   14.69/ 12.04  -          /F.Cu+B.Cu+In2.Cu  F.Cu+B.Cu  /F.Cu+B.Cu
+CK      0.00/  7.12   10.49/  6.14  -          /F.Cu         F.Cu+B.Cu+In2.Cu/F.Cu
+D2      0.00/ 13.30   18.26/ 13.60  -          /F.Cu+B.Cu+In2.Cu  F.Cu+B.Cu+In2.Cu/F.Cu+B.Cu
+D1     14.26/  0.00    0.00/  7.25  F.Cu+In2.Cu/-            -          /F.Cu+B.Cu
+Power trace width range, mm (neck-downs included):
+  VBAT      0.350 to 0.350, 3 vias
+  SYS_RAW   0.250 to 0.350, 4 vias
+  +3V3      0.150 to 0.350, 7 vias
+  +1V1      0.230 to 0.250, 2 vias
+  +5V_SYS   0.187 to 0.250, 2 vias
+  U100_L1   0.250 to 0.250, 0 vias
+  U100_L2   0.250 to 0.250, 0 vias
+  U105_L1   0.250 to 0.250, 0 vias
+  U105_L2   0.250 to 0.250, 0 vias
