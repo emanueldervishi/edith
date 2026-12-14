@@ -1,4 +1,4 @@
-4 copper layers, 245 vias, 2407 track segments.
+6 copper layers, 272 vias, 3220 track segments.
 Video segment totals in mm. Totals include ESD branches and exclude vertical via length.
 Lane   HSTX + / -    TMDS + / -    HSTX layers + / -              TMDS layers + / -
 D0      0.00/ 14.22   14.68/ 12.04  -          /F.Cu+B.Cu+In2.Cu  F.Cu+B.Cu  /F.Cu+B.Cu

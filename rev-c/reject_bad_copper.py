@@ -16,11 +16,15 @@ def main():
     parser.add_argument("board", type=Path)
     parser.add_argument("drc", type=Path)
     parser.add_argument("--protect-board", type=Path)
+    parser.add_argument("--protect-net",action="append",default=[])
     parser.add_argument("--trim-dangling", action="store_true",
                         help="Also trim flagged open trace ends no more than 0.5 mm long")
     args = parser.parse_args()
     app = wx.App(False)
-    board = pcb.LoadBoard(str(args.board.resolve()))
+    board_path = args.board.resolve()
+    project_path = board_path.with_suffix(".kicad_pro")
+    project = project_path.read_bytes() if project_path.exists() else None
+    board = pcb.LoadBoard(str(board_path))
     report = json.loads(args.drc.read_text(encoding="utf-8-sig"))
     tracks = {track.m_Uuid.AsString(): track for track in board.GetTracks()}
     protected = set()
@@ -36,7 +40,8 @@ def main():
         if any(copper.m_Uuid.AsString() in rejected for copper in candidates):
             continue
         options = [copper for copper in candidates
-                   if not copper.IsLocked() and copper.m_Uuid.AsString() not in protected]
+                   if not copper.IsLocked() and copper.m_Uuid.AsString() not in protected
+                   and copper.GetNetname().lstrip("/") not in args.protect_net]
         if dangling:
             options = [copper for copper in options
                        if not isinstance(copper, pcb.PCB_VIA) and copper.GetLength()<=pcb.FromMM(.5)]
@@ -55,6 +60,8 @@ def main():
         board.BuildConnectivity()
         pcb.ZONE_FILLER(board).Fill(board.Zones())
         pcb.SaveBoard(str(args.board.resolve()), board)
+    if project is not None and project_path.read_bytes() != project:
+        project_path.write_bytes(project)
     print(f"Removed {len(rejected)} implicated tracks/vias.")
 
 

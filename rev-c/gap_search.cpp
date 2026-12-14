@@ -11,6 +11,7 @@ struct Shape {
     int kind, layers;
     double ax, ay, bx, by, radius, drill;
     std::vector<std::pair<double,double>> vertices;
+    bool movable;
 };
 struct Point { int x, y, z; };
 
@@ -38,9 +39,10 @@ double point_distance(double x, double y, const Shape& s) {
 }
 
 int main() {
-    double left, top, right, bottom, step, width, margin;
+    double left, top, right, bottom, step, width, margin, via_radius, drill_radius, gap, hole_gap;
     int layer_count, shape_count, source_count, goal_count;
-    if (!(std::cin >> left >> top >> right >> bottom >> step >> width >> margin >> layer_count >>
+    if (!(std::cin >> left >> top >> right >> bottom >> step >> width >> margin >> via_radius >>
+          drill_radius >> gap >> hole_gap >> layer_count >>
           shape_count >> source_count >> goal_count)) return 1;
     if(layer_count<2||layer_count>6) return 1;
     const int nx = static_cast<int>(std::floor((right-left)/step))+1;
@@ -48,16 +50,20 @@ int main() {
     const int plane = nx*ny;
     const auto code = [=](int x,int y,int z) { return z*plane+y*nx+x; };
     const auto point = [=](int i) { return Point{i%nx,i%plane/nx,i/plane}; };
-    std::vector<unsigned char> bad(layer_count*plane), no_via(plane);
-    const double track_gap = .127+width/2+margin, via_gap = .127+.225+margin;
+    std::vector<unsigned char> bad(layer_count*plane), crowded(layer_count*plane);
+    std::vector<unsigned char> no_via(plane), via_crowded(plane);
+    const double track_gap = gap+width/2+margin;
+    const double via_gap = std::max(gap+via_radius,hole_gap+drill_radius)+margin;
     for (int y=0;y<ny;++y) for(int x=0;x<nx;++x) {
         const double edge = std::min({x*step, y*step, right-left-x*step, bottom-top-y*step});
-        if (edge < .25+.225) no_via[y*nx+x]=1;
+        if (edge < .25+via_radius) no_via[y*nx+x]=1;
         if (edge < .25+width/2+.015) for(int z=0;z<layer_count;++z) bad[code(x,y,z)]=1;
     }
     for (int k=0;k<shape_count;++k) {
         Shape s{};
         std::cin>>s.kind>>s.layers>>s.ax>>s.ay>>s.bx>>s.by>>s.radius>>s.drill;
+        s.movable=s.kind>=10;
+        if(s.movable) s.kind-=10;
         if(s.kind==2) {
             size_t count;
             std::cin>>count;
@@ -72,12 +78,18 @@ int main() {
         for(int y=y0;y<=y1;++y) for(int x=x0;x<=x1;++x) {
             const double xx=left+x*step, yy=top+y*step;
             const double dist=point_distance(xx,yy,s);
-            if(s.layers && dist<s.radius+track_gap)
-                for(int layer=0;layer<layer_count;++layer) if(s.layers&(1<<layer)) bad[code(x,y,layer)]=1;
-            if ((s.layers && dist<s.radius+via_gap) ||
-                ((s.kind==0 || s.kind==2) && dist < .228) ||
-                (s.drill>0 && std::hypot(xx-s.ax, yy-s.ay)<s.drill+.30+.01))
+            const double track_separation = std::max(s.radius+track_gap,
+                s.drill>0 ? s.drill+hole_gap+width/2+margin : 0.);
+            if(s.layers && dist<track_separation) {
+                auto& mask=s.movable?crowded:bad;
+                for(int layer=0;layer<layer_count;++layer) if(s.layers&(1<<layer)) mask[code(x,y,layer)]=1;
+            }
+            if(s.layers && dist<s.radius+via_gap)
+                (s.movable?via_crowded:no_via)[y*nx+x]=1;
+            if ((s.kind==0 || s.kind==2) && dist < via_radius+.003)
                 no_via[y*nx+x]=1;
+            if(s.drill>0 && std::hypot(xx-s.ax, yy-s.ay)<s.drill+.20+drill_radius+.01)
+                (s.movable?via_crowded:no_via)[y*nx+x]=1;
         }
     }
     const auto read_terminal = [&](){
@@ -113,6 +125,7 @@ int main() {
     }
     const auto relax = [&](int i,int x,int y,int z,float added) {
         const auto j=code(x,y,z);
+        if(crowded[j]) added+=24;
         if(bad[j]||cost[i]+added>=cost[j]) return;
         cost[j]=cost[i]+added;
         parent[j]=i;
@@ -135,7 +148,7 @@ int main() {
             bool clear=true;
             for(int layer=0;layer<layer_count;++layer) clear=clear&&!bad[code(p.x,p.y,layer)];
             if(clear) for(int layer=0;layer<layer_count;++layer)
-                if(layer!=p.z) relax(i,p.x,p.y,layer,float(2.4/step));
+                if(layer!=p.z) relax(i,p.x,p.y,layer,float((2.4+(via_crowded[p.y*nx+p.x]?5.0:0.0))/step));
         }
     }
     if(found<0) return 0;

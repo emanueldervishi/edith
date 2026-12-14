@@ -33,7 +33,7 @@ def mask(item):
     return sum(1 << i for i, layer in enumerate(LAYERS) if item.IsOnLayer(layer))
 
 
-def shape_rows(board, pads, net, exact_pads):
+def shape_rows(board, pads, net, exact_pads, movable, move_vias):
     all_layers=(1<<len(LAYERS))-1
     for pad in pads:
         l, t, r, b = rectangle(pad)
@@ -62,11 +62,15 @@ def shape_rows(board, pads, net, exact_pads):
         if isinstance(item, pcb.PCB_VIA):
             x, y = xy(item.GetPosition())
             radius = pcb.ToMM(item.GetWidth(pcb.F_Cu))/2
-            yield (1, all_layers if foreign else 0, x, y, x, y, radius, pcb.ToMM(item.GetDrillValue())/2)
+            unprotected = foreign and move_vias and item.GetNetname().lstrip("/") in movable and not item.IsLocked()
+            yield (11 if unprotected else 1, all_layers if foreign else 0,
+                   x, y, x, y, radius, pcb.ToMM(item.GetDrillValue())/2)
         elif foreign and item.GetLayer() in LAYERS:
             x, y = xy(item.GetStart())
             u, v = xy(item.GetEnd())
-            yield (1, 1 << LAYERS.index(item.GetLayer()), x, y, u, v, pcb.ToMM(item.GetWidth())/2, 0)
+            unprotected = item.GetNetname().lstrip("/") in movable and not item.IsLocked()
+            yield (11 if unprotected else 1, 1 << LAYERS.index(item.GetLayer()),
+                   x, y, u, v, pcb.ToMM(item.GetWidth())/2, 0)
     zones = list(board.Zones())+[zone for foot in board.GetFootprints() for zone in foot.Zones()]
     for zone in zones:
         if zone.GetIsRuleArea() and (zone.GetDoNotAllowTracks() or zone.GetDoNotAllowVias()):
@@ -75,9 +79,21 @@ def shape_rows(board, pads, net, exact_pads):
 
 def terminals(item):
     layers = [i for i, layer in enumerate(LAYERS) if item.IsOnLayer(layer)]
-    if isinstance(item, (pcb.PAD, pcb.PCB_VIA)):
+    if isinstance(item, pcb.PCB_VIA):
         x, y = xy(item.GetPosition())
         return [(x,y,i) for i in layers]
+    if isinstance(item, pcb.PAD):
+        x,y = xy(item.GetPosition())
+        l,t,r,b = rectangle(item)
+        result=[]
+        for i in layers:
+            outline = item.GetEffectivePolygon(LAYERS[i],pcb.ERROR_INSIDE)
+            # An oblong pad can escape at a copper tip even when an adjacent
+            # connector row blocks a path starting at its center.
+            for xx,yy in ((x,y),((l+x)/2,y),((r+x)/2,y),(x,(t+y)/2),(x,(b+y)/2)):
+                if outline.Contains(vec(xx,yy)):
+                    result.append((xx,yy,i))
+        return result
     if isinstance(item, pcb.PCB_TRACK):
         x,y = xy(item.GetStart())
         u,v = xy(item.GetEnd())
@@ -118,14 +134,15 @@ def connected_terminals(item, connectivity):
     return list(unique.values())
 
 
-def search(executable, board, pads, a, b, width, first, last, fine):
+def search(executable, board, pads, a, b, width, first, last, fine, via_size, movable, move_vias, clearances):
     if not first or not last:
         return []
     source, goal = {snapped(t):t for t in first}, {snapped(t):t for t in last}
     if source.keys() & goal.keys():
         return []
-    shapes = list(shape_rows(board, pads, a.GetNetCode(), fine))
-    rows = [(LEFT,TOP,RIGHT,BOTTOM,STEP,width,.007 if fine else .015,len(LAYERS),len(shapes),len(first),len(last)),
+    shapes = list(shape_rows(board, pads, a.GetNetCode(), fine, movable, move_vias))
+    rows = [(LEFT,TOP,RIGHT,BOTTOM,STEP,width,.007 if fine else .015,via_size[0]/2,via_size[1]/2,*clearances,
+             len(LAYERS),len(shapes),len(first),len(last)),
             *shapes, *first, *last]
     data = "\n".join(" ".join(map(str,item)) for item in rows)
     response = subprocess.run([str(executable)], input=data, text=True, capture_output=True,
@@ -140,7 +157,7 @@ def search(executable, board, pads, a, b, width, first, last, fine):
             goal.get(snapped(path[-1]),nearest(path[-1],last))]
 
 
-def insert(board, net, path, width):
+def insert(board, net, path, width, via_size):
     via_positions = set()
     for (x,y,z), (u,v,t) in zip(path,path[1:]):
         if z == t and (x,y)!=(u,v):
@@ -156,8 +173,8 @@ def insert(board, net, path, width):
             via.SetPosition(vec(x,y))
             via.SetViaType(pcb.VIATYPE_THROUGH)
             via.SetLayerPair(pcb.F_Cu,pcb.B_Cu)
-            via.SetWidth(pcb.FromMM(.45))
-            via.SetDrill(pcb.FromMM(.20))
+            via.SetWidth(pcb.FromMM(via_size[0]))
+            via.SetDrill(pcb.FromMM(via_size[1]))
             via.SetNet(net)
             board.Add(via)
             via_positions.add((x,y))
@@ -174,9 +191,20 @@ def main():
     parser.add_argument("--use-islands",action="store_true")
     parser.add_argument("--fine",action="store_true")
     parser.add_argument("--net",action="append",help="Limit search to named open nets")
+    parser.add_argument("--small-vias", action="store_true", help="Use 0.35 mm vias with 0.15 mm drills")
+    parser.add_argument("--movable-net", action="append", default=[],
+                        help="Allow proposals crossing these traces so a later pass can reroute them")
+    parser.add_argument("--move-vias",action="store_true")
     args = parser.parse_args()
+    via_size = (.35,.15) if args.small_vias else (.45,.20)
+    movable = set(args.movable_net)
     if args.fine:
         STEP = .025
+    project = json.loads(args.board.with_suffix(".kicad_pro").read_text(encoding="utf-8-sig"))
+    rule_clearance = project["board"]["design_settings"]["rules"]
+    clearances = (max(float(rule_clearance["min_clearance"]),
+                      *(float(netclass["clearance"]) for netclass in project["net_settings"]["classes"])),
+                  float(rule_clearance["min_hole_clearance"]))
     board = pcb.LoadBoard(str(args.board.resolve()))
     if board.GetCopperLayerCount()==6:
         LAYERS=(pcb.F_Cu,pcb.In2_Cu,pcb.In3_Cu,pcb.B_Cu)
@@ -212,11 +240,12 @@ def main():
     for _,name,a,b,first,last in sorted(choices,key=lambda entry:entry[0])[:args.limit]:
         width = width_for(name)
         if args.fine:
-            width = .15 if name in {"+1V1","+3V3","+5V_HDMI"} else min(width,.112) if name not in CORE else width
-        path = search(args.solver.resolve(),board,pads,a,b,width,first,last,args.fine)
+            width = .15 if name in {"+1V1","+3V3","+5V_HDMI"} else min(width,.112)
+        path = search(args.solver.resolve(),board,pads,a,b,width,first,last,args.fine,via_size,movable,args.move_vias,
+                      clearances)
         if not path:
             continue
-        insert(board,a.GetNet(),path,width)
+        insert(board,a.GetNet(),path,width,via_size)
         result[name] += 1
     pcb.SaveBoard(str(args.board.resolve()),board)
     print("Proposed",sum(result.values()),"open routes:",dict(result))
