@@ -1,5 +1,9 @@
 # EDITH build journal
 
+![EDITH Rev C PCB preview showing the micro-HDMI port on the left and ESP32-S3 footprint on the right](rev-c/EDITH-Rev-C.png)
+
+*KiCad render of the partially routed Rev C board. The RP2350A and ESP32-S3 appear as bare pads because their 3D models are missing.*
+
 EDITH is a wearable glasses prototype with an RP2350A display controller, an ESP32-S3 camera and wireless coprocessor, and an existing Sony ECX336CN HDMI driver. This journal records what changed, what evidence exists, and what still needs a bench test.
 
 | Date | Work | Evidence |
