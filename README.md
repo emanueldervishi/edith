@@ -2,6 +2,10 @@
 
 EDITH Rev C is a smart glasses prototype. An RP2350A sends video over micro-HDMI to the Sony ECX336CN driver. An ESP32-S3 handles the OV5640 camera, Wi-Fi and Bluetooth LE. The six-layer board still has 34 open connections.
 
+![EDITH Rev C PCB with the micro-HDMI port on the left and ESP32-S3 footprint on the right](rev-c/EDITH-Rev-C.png)
+
+*KiCad preview of the partially routed board. The RP2350A and ESP32-S3 appear as bare pads because their 3D models are missing.*
+
 Start with the [journal](JOURNAL.md) and [Rev C hardware guide](rev-c/README.md).
 
 | Looking for | Open |
